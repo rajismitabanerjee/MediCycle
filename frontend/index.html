@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MediCycle — Medicine Donation &amp; Expiry Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-left">
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="app-brand">
+          <span class="pill-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <defs>
+                <linearGradient id="brand-cap-red" x1="6" y1="28" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f43f5e"></stop>
+                  <stop offset="100%" stop-color="#fb7185"></stop>
+                </linearGradient>
+                <linearGradient id="brand-cap-blue" x1="16" y1="18" x2="30" y2="6" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563eb"></stop>
+                  <stop offset="100%" stop-color="#06b6d4"></stop>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-45 18 18)">
+                <rect x="6" y="11" width="12" height="14" rx="7" fill="url(#brand-cap-red)"></rect>
+                <rect x="18" y="11" width="12" height="14" rx="7" fill="url(#brand-cap-blue)"></rect>
+                <rect x="16" y="11" width="4" height="14" fill="url(#brand-cap-blue)"></rect>
+                <rect x="11" y="11" width="7" height="14" fill="url(#brand-cap-red)"></rect>
+                <path d="M9.5 15.2c1.2-1.1 2.7-1.6 4.4-1.6h8.2" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round"></path>
+              </g>
+            </svg>
+          </span>
+          <span class="app-title">MediCycle</span>
+        </div>
+      </div>
+
+      <div id="api-status" class="api-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">checking…</span>
+      </div>
+    </header>
+
+    <aside id="sidebar" class="app-sidebar">
+      <div class="sidebar-caption">Medicine Donation &amp; Expiry Tracker</div>
+      <nav aria-label="Main navigation">
+        <button type="button" class="active" data-nav="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+              <path d="m8.5 8.5 7 7"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <button type="button" data-nav="donors">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span class="nav-label">Donors</span>
+        </button>
+
+        <button type="button" data-nav="medicines">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m18 2 4 4"></path>
+              <path d="m17 7 3-3"></path>
+              <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"></path>
+              <path d="m9 11 4 4"></path>
+              <path d="m5 19-3 3"></path>
+              <path d="m14 4 6 6"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Medicines</span>
+        </button>
+
+        <button type="button" data-nav="donations">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </span>
+          <span class="nav-label">Donations</span>
+        </button>
+
+        <button type="button" data-nav="recipients">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Recipients</span>
+        </button>
+
+        <button type="button" data-nav="distribution">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+              <path d="M15 18H9"></path>
+              <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+              <circle cx="17" cy="18" r="2"></circle>
+              <circle cx="7" cy="18" r="2"></circle>
+            </svg>
+          </span>
+          <span class="nav-label">Distribution</span>
+        </button>
+
+        <button type="button" data-nav="alerts">
+          <span class="nav-icon nav-icon-warn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <span class="nav-label">Expiry Alerts</span>
+          <span class="nav-alert-dot" id="nav-alerts-dot" hidden aria-hidden="true"></span>
+        </button>
+
+        <button type="button" data-nav="logs">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <path d="M12 11h4"></path>
+              <path d="M12 16h4"></path>
+              <path d="M8 11h.01"></path>
+              <path d="M8 16h.01"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Inventory Log</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div id="drawer-overlay" hidden></div>
+
+    <main id="content">
+      <div class="content-inner">
+        <section class="panel active" id="panel-dashboard" aria-labelledby="heading-dashboard">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-dashboard">Dashboard</h1>
+              </div>
+              <p class="panel-subtitle">Live Overview</p>
+            </div>
+            <div class="panel-header-meta" id="dashboard-meta"></div>
+          </div>
+          <div class="panel-body" id="dashboard-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-donors" aria-labelledby="heading-donors">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-donors">Donors</h1>
+                <span class="heading-pill" id="donors-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Manage donation contributors and organizations</p>
+            </div>
+          </div>
+          <div class="panel-body" id="donors-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-medicines" aria-labelledby="heading-medicines">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-medicines">Medicines</h1>
+                <span class="heading-pill" id="medicines-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Maintain the catalog of medicine categories, forms, and strengths</p>
+            </div>
+          </div>
+          <div class="panel-body" id="medicines-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-donations" aria-labelledby="heading-donations">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-donations">Donations</h1>
+                <span class="heading-pill" id="donations-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Record incoming donations and monitor all medicine stock batches</p>
+            </div>
+          </div>
+          <div class="panel-body" id="donations-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-recipients" aria-labelledby="heading-recipients">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-recipients">Recipients</h1>
+                <span class="heading-pill" id="recipients-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Manage patients, clinics, NGOs, and shelters receiving donations</p>
+            </div>
+          </div>
+          <div class="panel-body" id="recipients-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-distribution" aria-labelledby="heading-distribution">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-distribution">Distribution</h1>
+                <span class="heading-pill" id="distribution-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Allocate valid stock batches safely to verified recipients</p>
+            </div>
+          </div>
+          <div class="panel-body" id="distribution-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-alerts" aria-labelledby="heading-alerts">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-alerts">Expiry Alerts</h1>
+                <span class="heading-pill heading-pill-warn" id="alerts-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Prioritize medicine batches approaching expiry within 30 days</p>
+            </div>
+          </div>
+          <div class="panel-body" id="alerts-body">Loading…</div>
+        </section>
+
+        <section class="panel" id="panel-logs" aria-labelledby="heading-logs">
+          <div class="panel-header">
+            <div class="panel-header-text">
+              <div class="panel-title-row">
+                <h1 id="heading-logs">Inventory Log</h1>
+                <span class="heading-pill" id="logs-count-pill" hidden></span>
+              </div>
+              <p class="panel-subtitle">Audit trail automatically recorded by MySQL database triggers</p>
+            </div>
+          </div>
+          <div class="panel-body" id="logs-body">Loading…</div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
